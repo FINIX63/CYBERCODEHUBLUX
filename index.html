@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Juego Programación PRO+</title>
+<style>
+  :root{
+    --bg1:#07111f;
+    --bg2:#0b1f35;
+    --card:rgba(10, 18, 31, .72);
+    --card2:rgba(255,255,255,.08);
+    --text:#f3f7ff;
+    --muted:#b8c7e6;
+    --accent:#6ee7ff;
+    --accent2:#8b5cf6;
+    --good:#22c55e;
+    --warn:#f59e0b;
+    --bad:#ef4444;
+    --shadow:0 18px 60px rgba(0,0,0,.35);
+    --radius:28px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at top left, rgba(139,92,246,.25), transparent 28%),
+      radial-gradient(circle at top right, rgba(110,231,255,.18), transparent 24%),
+      linear-gradient(135deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+  }
+
+  .intro-screen{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      radial-gradient(circle at top, rgba(110,231,255,.15), transparent 25%),
+      radial-gradient(circle at bottom, rgba(139,92,246,.2), transparent 30%),
+      linear-gradient(135deg,#020817,#07111f,#0b1f35);
+    overflow:hidden;
+    animation:fadeIntro .8s ease;
+  }
+
+  @keyframes fadeIntro{
+    from{opacity:0}
+    to{opacity:1}
+  }
+
+  .intro-card{
+    position:relative;
+    width:min(700px,92%);
+    padding:50px 35px;
+    border-radius:35px;
+    text-align:center;
+    overflow:hidden;
+    background:rgba(10,18,31,.78);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 60px rgba(110,231,255,.15);
+  }
+
+  .intro-glow{
+    position:absolute;
+    inset:-40%;
+    background:conic-gradient(from 0deg, #6ee7ff, #8b5cf6, #22c55e, #6ee7ff);
+    animation:spin 8s linear infinite;
+    opacity:.18;
+  }
+
+  @keyframes spin{
+    to{transform:rotate(360deg)}
+  }
+
+  .intro-card h1{
+    position:relative;
+    font-size:clamp(2.2rem,6vw,4.5rem);
+    margin:0 0 15px;
+    letter-spacing:2px;
+    text-shadow:0 0 20px rgba(110,231,255,.6);
+  }
+
+  .intro-card p{
+    position:relative;
+    color:#d5e4ff;
+    line-height:1.7;
+    max-width:600px;
+    margin:auto;
+    font-size:1.05rem;
+  }
+
+  .intro-badges{
+    position:relative;
+    margin-top:28px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  .intro-badges span{
+    padding:12px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    color:#ecf5ff;
+    font-weight:700;
+    backdrop-filter:blur(10px);
+  }
+
+  .start-btn{
+    position:relative;
+    margin-top:35px;
+    border:none;
+    padding:18px 34px;
+    border-radius:20px;
+    font-size:1rem;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+    color:#03131f;
+    background:linear-gradient(135deg,#6ee7ff,#8b5cf6);
+    box-shadow:0 0 30px rgba(110,231,255,.35);
+    transition:.25s;
+  }
+
+  .start-btn:hover{
+    transform:scale(1.06);
+    box-shadow:0 0 45px rgba(110,231,255,.55);
+  }
+
+  #particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+  }
+
+  .particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:white;
+    opacity:.4;
+    animation:floatParticle linear infinite;
+  }
+
+  @keyframes floatParticle{
+    from{transform:translateY(100vh) scale(0)}
+    to{transform:translateY(-120vh) scale(1.4)}
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      linear-gradient(120deg, rgba(255,255,255,.06), transparent 30%, rgba(255,255,255,.02) 60%, transparent);
+    pointer-events:none;
+    mix-blend-mode:screen;
+  }
+
+  .wrap{
+    width:min(1180px, calc(100% - 24px));
+    margin:0 auto;
+    padding:24px 0 36px;
+  }
+
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:32px;
+    background:
+      linear-gradient(135deg, rgba(110,231,255,.14), rgba(139,92,246,.16)),
+      rgba(7,17,31,.62);
+    box-shadow:var(--shadow);
+    padding:24px;
+    margin-bottom:18px;
+    backdrop-filter: blur(18px);
+  }
+
+  .hero h1{
+    margin:0;
+    font-size:clamp(1.8rem, 4vw, 3.2rem);
+    letter-spacing:.3px;
+  }
+
+  .hero p{
+    margin:10px 0 0;
+    color:var(--muted);
+    max-width:760px;
+    line-height:1.55;
+  }
+
+  .glow{
+    position:absolute;
+    width:180px; height:180px;
+    border-radius:50%;
+    filter: blur(20px);
+    opacity:.28;
+    pointer-events:none;
+  }
+  .g1{background:#6ee7ff; top:-50px; right:40px}
+  .g2{background:#8b5cf6; bottom:-70px; left:14%}
+
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:18px;
+  }
+
+  .panel{
+    border:1px solid rgba(255,255,255,.12);
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(18px);
+    overflow:hidden;
+  }
+
+  .panel-head{
+    padding:18px 20px 0;
+  }
+
+  .panel-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+
+  .panel-title h2, .panel-title h3{
+    margin:0;
+    font-size:1.2rem;
+  }
+
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    color:var(--muted);
+    font-size:.95rem;
+  }
+
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap:12px;
+    padding:0 20px 18px;
+  }
+
+  .stat{
+    padding:14px;
+    border-radius:22px;
+    background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.08);
+    min-height:84px;
+  }
+
+  .stat .label{color:var(--muted); font-size:.82rem}
+  .stat .value{font-size:1.35rem; font-weight:800; margin-top:7px}
+
+  .progress-wrap{
+    padding:0 20px 20px;
+  }
+
+  .progress-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    margin-bottom:10px;
+    color:var(--muted);
+    font-size:.95rem;
+  }
+
+  .progress-bar{
+    width:100%;
+    height:16px;
+    background:rgba(255,255,255,.08);
+    border-radius:999px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+  }
+
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, #22c55e, #6ee7ff, #8b5cf6);
+    border-radius:inherit;
+    transition:width .35s ease;
+  }
+
+  .content{
+    display:grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap:18px;
+  }
+
+  .left, .right{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .section{
+    padding:20px;
+  }
+
+  .muted{color:var(--muted)}
+
+  input, select, button{
+    font:inherit;
+  }
+
+  .field{
+    display:grid;
+    gap:12px;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .field input, .field select, .search input{
+    width:100%;
+    border:none;
+    outline:none;
+    color:var(--text);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;
+    padding:14px 16px;
+  }
+
+  .field input::placeholder, .search input::placeholder{color:#c8d3ea99}
+
+  .actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:4px;
+  }
+
+  .btn{
+    border:none;
+    border-radius:16px;
+    padding:12px 16px;
+    cursor:pointer;
+    color:#04111f;
+    font-weight:800;
+    transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    background:linear-gradient(135deg, #6ee7ff, #8b5cf6);
+    box-shadow:0 14px 30px rgba(110,231,255,.16);
+  }
+
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{
+    color:var(--text);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:none;
+  }
+  .btn.danger{
+    color:#fff;
+    background:linear-gradient(135deg, #ef4444, #f97316);
+  }
+  .btn.ghost{
+    color:var(--text);
+    background:transparent;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:none;
+  }
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+
+  .fields-grid{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap:12px;
+  }
+
+  .field-card{
+    text-align:left;
+    position:relative;
+    overflow:hidden;
+    padding:16px;
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,.1);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04)),
+      rgba(255,255,255,.03);
+    cursor:pointer;
+    transition:transform .2s ease, border-color .2s ease, background .2s ease;
+    min-height:160px;
+  }
+
+  .field-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(110,231,255,.5);
+  }
+
+  .field-card.active{
+    outline:2px solid rgba(110,231,255,.7);
+    background:linear-gradient(180deg, rgba(110,231,255,.18), rgba(139,92,246,.12));
+  }
+
+  .field-card h3{margin:8px 0 6px; font-size:1.1rem}
+  .field-card p{margin:0; color:var(--muted); line-height:1.45; font-size:.93rem}
+  .field-icon{font-size:1.7rem}
+  .tag{
+    display:inline-flex;
+    margin-top:10px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    font-size:.82rem;
+    color:#dfe9ff;
+  }
+
+  .theme-web{background-image:linear-gradient(135deg, rgba(14,165,233,.22), rgba(59,130,246,.08));}
+  .theme-ciber{background-image:linear-gradient(135deg, rgba(34,197,94,.22), rgba(16,185,129,.08));}
+  .theme-bd{background-image:linear-gradient(135deg, rgba(168,85,247,.22), rgba(236,72,153,.08));}
+
+  .question-card{
+    padding:22px;
+    border-radius:28px;
+    border:1px solid rgba(255,255,255,.12);
+    background:
+      radial-gradient(circle at top right, rgba(110,231,255,.12), transparent 36%),
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+    min-height:420px;
+  }
+
+  .question-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:16px;
+  }
+
+  .question-badge{
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.08);
+    color:var(--muted);
+    font-size:.85rem;
+  }
+
+  .question-text{
+    font-size:clamp(1.15rem, 2vw, 1.5rem);
+    line-height:1.45;
+    margin:8px 0 18px;
+    font-weight:700;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .option-btn{
+    width:100%;
+    text-align:left;
+    padding:15px 16px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.07);
+    color:var(--text);
+    cursor:pointer;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+
+  .option-btn:hover{transform:translateX(4px); border-color:rgba(110,231,255,.45); background:rgba(255,255,255,.11)}
+  .option-btn.correct{background:rgba(34,197,94,.2); border-color:rgba(34,197,94,.5)}
+  .option-btn.wrong{background:rgba(239,68,68,.18); border-color:rgba(239,68,68,.45)}
+  .option-btn.locked{pointer-events:none; opacity:.72}
+
+  .feedback{
+    margin-top:14px;
+    padding:14px 16px;
+    border-radius:18px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.08);
+    min-height:56px;
+    color:var(--muted);
+    line-height:1.45;
+  }
+
+  .nav-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:16px;
+  }
+
+  .small{
+    font-size:.9rem;
+    color:var(--muted);
+  }
+
+  .history-list{
+    display:grid;
+    gap:10px;
+    max-height:480px;
+    overflow:auto;
+    padding-right:6px;
+  }
+
+  .history-item{
+    padding:12px 14px;
+    border-radius:18px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+  }
+
+  .history-item strong{display:block; margin-bottom:4px}
+  .history-item span{color:var(--muted); font-size:.9rem}
+
+  .mini-progress{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+  }
+  .chip{
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    color:var(--muted);
+    font-size:.84rem;
+  }
+
+  .final-screen{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(0,0,0,.68);
+    backdrop-filter: blur(14px);
+    z-index:99;
+  }
+
+  .final-card{
+    width:min(620px, 100%);
+    border-radius:32px;
+    padding:28px;
+    text-align:center;
+    background:linear-gradient(180deg, rgba(10,18,31,.98), rgba(20,31,52,.92));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:var(--shadow);
+  }
+
+  .final-card h2{margin:10px 0; font-size:2rem}
+  .final-card p{color:var(--muted); line-height:1.55}
+
+  .level-bubbles{
+    display:grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap:10px;
+    margin-top:12px;
+  }
+  .bubble{
+    padding:12px 10px;
+    border-radius:18px;
+    text-align:center;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.08);
+    color:var(--muted);
+    font-weight:700;
+  }
+  .bubble.done{background:rgba(34,197,94,.2); color:#d7ffe1; border-color:rgba(34,197,94,.45)}
+  .bubble.active{background:rgba(110,231,255,.18); color:#ecfbff; border-color:rgba(110,231,255,.6)}
+
+  .hide{display:none !important}
+
+  @media (max-width: 980px){
+    .content{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .fields-grid{grid-template-columns:1fr}
+    .field{grid-template-columns:1fr}
+  }
+
+  @media (max-width: 560px){
+    .wrap{width:calc(100% - 16px); padding-top:8px}
+    .hero, .section, .question-card{padding:16px}
+    .stats{grid-template-columns:1fr}
+    .level-bubbles{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="particles"></div>
+
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-card">
+      <div class="intro-glow"></div>
+      <h1>🎮 PROGRAMACIÓN PRO+</h1>
+      <p>
+        Entra al centro de entrenamiento digital.
+        Domina Web, Ciberseguridad y Bases de Datos mientras subes niveles,
+        desbloqueas experiencia y completas desafíos.
+      </p>
+
+      <div class="intro-badges">
+        <span>🌐 Web</span>
+        <span>🛡️ Ciberseguridad</span>
+        <span>🗄️ Base de Datos</span>
+      </div>
+
+      <button class="start-btn" id="btnStartGame">INICIAR AVENTURA</button>
+    </div>
+  </div>
+
+  <section class="hero">
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+      <h1>🎮 Aprende Programación PRO+</h1>
+      <p>Una experiencia más viva, con campos temáticos, 5 niveles por área, 10 preguntas por nivel, progreso guardado y cambio libre de temática en cualquier momento.</p>
+    </section>
+
+    <div class="grid">
+      <section class="panel section" id="loginPanel">
+        <div class="panel-title">
+          <h2>Entrada del jugador</h2>
+          <span class="pill">⚡ Progreso automático</span>
+        </div>
+        <div class="field">
+          <input id="nombre" placeholder="Nombre" autocomplete="name" />
+          <input id="correo" placeholder="Correo" autocomplete="email" />
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnEntrar">Entrar al juego</button>
+        </div>
+      </section>
+
+      <section class="panel section hide" id="dashboardPanel">
+        <div class="panel-title">
+          <h2>Estado de tu aventura</h2>
+          <span class="pill" id="perfilResumen">Sin perfil</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="label">Campo activo</div><div class="value" id="statCampo">—</div></div>
+          <div class="stat"><div class="label">Nivel</div><div class="value" id="statNivel">—</div></div>
+          <div class="stat"><div class="label">XP</div><div class="value" id="statXp">—</div></div>
+          <div class="stat"><div class="label">Preguntas respondidas</div><div class="value" id="statRespuestas">—</div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-row">
+            <span id="progressLabel">Progreso del nivel</span>
+            <span id="progressText">0/10</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="mini-progress" id="miniProgress"></div>
+        </div>
+      </section>
+
+      <div class="content">
+        <div class="left">
+          <section class="panel section hide" id="fieldsPanel">
+            <div class="panel-title">
+              <h2>Escoge un campo</h2>
+              <span class="pill">Puedes cambiar cuando quieras</span>
+            </div>
+            <div class="fields-grid">
+              <div class="field-card theme-web" data-field="web">
+                <div class="field-icon">🌐</div>
+                <h3>Web</h3>
+                <p>HTML, CSS, DOM, eventos y estructuras visuales con estilo moderno.</p>
+                <span class="tag">Diseño y front-end</span>
+              </div>
+              <div class="field-card theme-ciber" data-field="ciber">
+                <div class="field-icon">🛡️</div>
+                <h3>Ciberseguridad</h3>
+                <p>Protección digital, amenazas, seguridad en red y buenas prácticas.</p>
+                <span class="tag">Seguridad y defensa</span>
+              </div>
+              <div class="field-card theme-bd" data-field="bd">
+                <div class="field-icon">🗄️</div>
+                <h3>Base de datos</h3>
+                <p>Consultas, llaves, relaciones y lógica para guardar información.</p>
+                <span class="tag">Datos y consultas</span>
+              </div>
+            </div>
+            <div class="nav-row">
+              <button class="btn secondary" id="btnResetCampo">Reiniciar campo activo</button>
+              <button class="btn ghost" id="btnGuardarTodo">Guardar progreso</button>
+            </div>
+          </section>
+
+          <section class="question-card hide" id="gamePanel">
+            <div class="question-top">
+              <div>
+                <div class="question-badge" id="badgeCampo">Campo</div>
+                <div class="small" id="badgeNivel">Nivel 1 de 5</div>
+              </div>
+              <div class="question-badge" id="badgeRonda">Pregunta 1 de 10</div>
+            </div>
+
+            <div class="question-text" id="pregunta">Elige un campo para comenzar.</div>
+            <div class="options" id="opciones"></div>
+            <div class="feedback" id="feedback">Cada pregunta solo cuenta una vez. No se repiten dentro del mismo nivel.</div>
+
+            <div class="nav-row">
+              <button class="btn secondary" id="btnAnterior">⬅ Anterior</button>
+              <button class="btn secondary" id="btnCambiarCampo">🔀 Cambiar campo</button>
+              <button class="btn danger" id="btnReiniciarJuego">🔄 Reiniciar todo</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="right">
+          <section class="panel section hide" id="levelsPanel">
+            <div class="panel-title">
+              <h3>Los 5 bloques</h3>
+              <span class="pill">Progreso por campo</span>
+            </div>
+            <div class="level-bubbles" id="levelBubbles"></div>
+            <p class="small" style="margin:14px 0 0;">Cada nivel tiene 10 preguntas y sube de dificultad. Puedes abandonar un campo y volver después sin perder lo ya ganado.</p>
+          </section>
+
+          <section class="panel section hide" id="historyPanel">
+            <div class="panel-title">
+              <h3>Actividad reciente</h3>
+              <span class="pill">Registro</span>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-screen" id="finalScreen">
+    <div class="final-card">
+      <div class="pill">🏁 Resultado</div>
+      <h2 id="finalTitle">Fin</h2>
+      <p id="finalText">Tu aventura terminó.</p>
+      <div class="actions" style="justify-content:center; margin-top:18px;">
+        <button class="btn" id="btnVolverJugar">Volver a jugar</button>
+        <button class="btn secondary" id="btnCerrarFinal">Seguir explorando</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const LS_KEY = "users_programacion_pro_plus_v2";
+
+  const els = {
+    nombre: document.getElementById("nombre"),
+    correo: document.getElementById("correo"),
+    btnEntrar: document.getElementById("btnEntrar"),
+    loginPanel: document.getElementById("loginPanel"),
+    dashboardPanel: document.getElementById("dashboardPanel"),
+    fieldsPanel: document.getElementById("fieldsPanel"),
+    gamePanel: document.getElementById("gamePanel"),
+    levelsPanel: document.getElementById("levelsPanel"),
+    historyPanel: document.getElementById("historyPanel"),
+    perfilResumen: document.getElementById("perfilResumen"),
+    statCampo: document.getElementById("statCampo"),
+    statNivel: document.getElementById("statNivel"),
+    statXp: document.getElementById("statXp"),
+    statRespuestas: document.getElementById("statRespuestas"),
+    progressFill: document.getElementById("progressFill"),
+    progressText: document.getElementById("progressText"),
+    progressLabel: document.getElementById("progressLabel"),
+    miniProgress: document.getElementById("miniProgress"),
+    badgeCampo: document.getElementById("badgeCampo"),
+    badgeNivel: document.getElementById("badgeNivel"),
+    badgeRonda: document.getElementById("badgeRonda"),
+    pregunta: document.getElementById("pregunta"),
+    opciones: document.getElementById("opciones"),
+    feedback: document.getElementById("feedback"),
+    levelBubbles: document.getElementById("levelBubbles"),
+    historyList: document.getElementById("historyList"),
+    btnAnterior: document.getElementById("btnAnterior"),
+    btnCambiarCampo: document.getElementById("btnCambiarCampo"),
+    btnReiniciarJuego: document.getElementById("btnReiniciarJuego"),
+    btnResetCampo: document.getElementById("btnResetCampo"),
+    btnGuardarTodo: document.getElementById("btnGuardarTodo"),
+    finalScreen: document.getElementById("finalScreen"),
+    finalTitle: document.getElementById("finalTitle"),
+    finalText: document.getElementById("finalText"),
+    btnVolverJugar: document.getElementById("btnVolverJugar"),
+    btnCerrarFinal: document.getElementById("btnCerrarFinal"),
+  };
+
+  const state = {
+    user: null,
+    activeField: null,
+    currentQuestion: null,
+    showAnswerState: false,
+    data: null,
+  };
+
+  const themes = {
+    web: { label: "Web", icon: "🌐", color: "#38bdf8" },
+    ciber: { label: "Ciberseguridad", icon: "🛡️", color: "#22c55e" },
+    bd: { label: "Base de datos", icon: "🗄️", color: "#a855f7" },
+  };
+
+  function defaultUserState(){
+    const buildField = () => ({
+      level: 1,
+      xp: 0,
+      answeredTotal: 0,
+      correctTotal: 0,
+      incorrectTotal: 0,
+      currentIndex: 0,
+      askedIdsByLevel: { 1: [], 2: [], 3: [], 4: [], 5: [] },
+      answeredMapByLevel: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {} },
+      completedLevels: [],
+      history: [],
+      finished: false,
+    });
+
+    return {
+      web: buildField(),
+      ciber: buildField(),
+      bd: buildField(),
+      lastField: null,
+      lastSeen: Date.now(),
+    };
+  }
+
+  function bancoPorNivel(field){
+    const base = {
+      web: {
+        1: [
+          { id: "web-1-1", q: "¿Qué etiqueta crea un enlace en HTML?", o: ["<a>", "<link>", "<url>", "<nav>"], c: 0, ex: "La etiqueta <a> crea enlaces clicables." },
+          { id: "web-1-2", q: "¿Qué propiedad cambia el color del texto en CSS?", o: ["color", "text-style", "font-color", "paint"], c: 0, ex: "color define el color del texto." },
+          { id: "web-1-3", q: "¿Qué evento se usa normalmente para hacer clic?", o: ["onclick", "onpress", "onmove", "onenter"], c: 0, ex: "onclick responde al clic del usuario." },
+          { id: "web-1-4", q: "¿Qué significa DOM?", o: ["Modelo de Objetos del Documento", "Mapa de Objetos Digitales", "Datos Ordenados Manualmente", "Diseño Online Moderno"], c: 0, ex: "DOM es la estructura que JavaScript puede manipular." },
+          { id: "web-1-5", q: "¿Qué hace display: flex?", o: ["Organiza elementos en flexibilidad", "Elimina estilos", "Crea imágenes", "Cambia el idioma"], c: 0, ex: "Flex ayuda a distribuir elementos de forma adaptable." },
+          { id: "web-1-6", q: "¿Cuál etiqueta se usa para un encabezado principal?", o: ["<h1>", "<p>", "<title>", "<head>"], c: 0, ex: "<h1> suele ser el encabezado principal." },
+          { id: "web-1-7", q: "¿Qué atributo abre el enlace en una nueva pestaña?", o: ["target=\"_blank\"", "rel=\"open\"", "href=\"new\"", "open=\"yes\""], c: 0, ex: "target=\"_blank\" abre otra pestaña." },
+          { id: "web-1-8", q: "¿Qué propiedad da espacio interno en CSS?", o: ["padding", "margin", "gap", "border"], c: 0, ex: "padding es el espacio interno del elemento." },
+          { id: "web-1-9", q: "¿Qué etiqueta inserta una imagen?", o: ["<img>", "<pic>", "<image>", "<src>"], c: 0, ex: "<img> se usa para imágenes." },
+          { id: "web-1-10", q: "¿Cuál es la función de <button>?", o: ["Crear un botón interactivo", "Crear una lista", "Crear una tabla", "Crear un enlace"], c: 0, ex: "<button> sirve para botones clicables." },
+        ],
+        2: [
+          { id: "web-2-1", q: "¿Qué valor de position fija un elemento respecto a la pantalla?", o: ["fixed", "inline", "relative", "sticky"], c: 0, ex: "fixed lo deja pegado al viewport." },
+          { id: "web-2-2", q: "¿Qué pseudo-clase se activa al pasar el mouse?", o: [":hover", ":focus", ":active", ":visited"], c: 0, ex: ":hover cambia el estilo al pasar el cursor." },
+          { id: "web-2-3", q: "¿Qué método selecciona un elemento por su id en JavaScript?", o: ["getElementById", "queryClass", "selectId", "findElement"], c: 0, ex: "getElementById busca un id específico." },
+          { id: "web-2-4", q: "¿Qué hace un media query?", o: ["Adapta estilos a distintos tamaños de pantalla", "Borra CSS", "Convierte HTML a JS", "Oculta la web"], c: 0, ex: "Sirve para diseño responsive." },
+          { id: "web-2-5", q: "¿Cuál propiedad controla el espacio externo?", o: ["margin", "padding", "outline", "shadow"], c: 0, ex: "margin es el espacio exterior." },
+          { id: "web-2-6", q: "¿Qué etiqueta agrupa contenido de navegación?", o: ["<nav>", "<section>", "<main>", "<footer>"], c: 0, ex: "<nav> se usa para menús de navegación." },
+          { id: "web-2-7", q: "¿Qué hace localStorage?", o: ["Guarda datos en el navegador", "Aumenta la velocidad de internet", "Crea estilos", "Convierte texto a imagen"], c: 0, ex: "localStorage guarda información en el navegador." },
+          { id: "web-2-8", q: "¿Qué propiedad cambia el tamaño de la letra?", o: ["font-size", "text-size", "letter", "type"], c: 0, ex: "font-size controla el tamaño." },
+          { id: "web-2-9", q: "¿Qué estructura define una lista ordenada?", o: ["<ol>", "<ul>", "<li>", "<dl>"], c: 0, ex: "<ol> crea una lista numerada." },
+          { id: "web-2-10", q: "¿Qué comando agrega contenido al DOM desde JS?", o: ["appendChild", "removeChild", "swapNode", "moveNode"], c: 0, ex: "appendChild agrega un nodo al final." },
+        ],
+        3: [
+          { id: "web-3-1", q: "¿Qué hace un 'callback' en JavaScript?", o: ["Es una función pasada como argumento", "Un tipo de CSS", "Un error de HTML", "Un botón"], c: 0, ex: "Un callback es una función que se ejecuta después o dentro de otra." },
+          { id: "web-3-2", q: "¿Qué significa 'responsive design'?", o: ["Diseño que se adapta a diferentes pantallas", "Diseño con muchos colores", "Diseño sin imágenes", "Diseño con tablas"], c: 0, ex: "Responsive se adapta a pantallas pequeñas y grandes." },
+          { id: "web-3-3", q: "¿Qué propiedad organiza elementos uno al lado del otro en Flexbox?", o: ["justify-content", "border-collapse", "position", "display-inline"], c: 0, ex: "justify-content distribuye el espacio principal." },
+          { id: "web-3-4", q: "¿Qué hace map() en arreglos de JavaScript?", o: ["Crea un nuevo arreglo transformado", "Borra el arreglo", "Ordena automáticamente", "Convierte a texto"], c: 0, ex: "map() transforma y devuelve un nuevo arreglo." },
+          { id: "web-3-5", q: "¿Qué atributo es importante para accesibilidad en imágenes?", o: ["alt", "role=img", "caption", "label"], c: 0, ex: "alt describe la imagen para accesibilidad." },
+          { id: "web-3-6", q: "¿Qué etiqueta se usa para contenido independiente como una noticia?", o: ["<article>", "<aside>", "<br>", "<span>"], c: 0, ex: "<article> agrupa contenido independiente." },
+          { id: "web-3-7", q: "¿Qué hace addEventListener?", o: ["Agrega un evento a un elemento", "Elimina CSS", "Crea un servidor", "Comprime archivos"], c: 0, ex: "Permite escuchar acciones como clic o teclado." },
+          { id: "web-3-8", q: "¿Qué propiedad mejora el espaciado entre letras?", o: ["letter-spacing", "line-height", "word-wrap", "text-indent"], c: 0, ex: "letter-spacing cambia la distancia entre letras." },
+          { id: "web-3-9", q: "¿Qué hace querySelector?", o: ["Busca un elemento por selector CSS", "Solo busca ids", "Solo busca clases", "Solo cambia estilos"], c: 0, ex: "querySelector usa selectores CSS." },
+          { id: "web-3-10", q: "¿Cuál es el objetivo de una SPA?", o: ["Una sola página con navegación dinámica", "Una página sin imágenes", "Una página impresa", "Una página con solo tablas"], c: 0, ex: "SPA significa Single Page Application." },
+        ],
+        4: [
+          { id: "web-4-1", q: "¿Qué patrón mejora el mantenimiento de interfaces complejas?", o: ["Componentización", "Duplicar código", "Poner todo en una línea", "Usar más alertas"], c: 0, ex: "Separar en componentes facilita el mantenimiento." },
+          { id: "web-4-2", q: "¿Cuál es una ventaja de usar variables CSS?", o: ["Reutilización y control centralizado", "Eliminar HTML", "Quitar responsive", "Bloquear JavaScript"], c: 0, ex: "Las variables ayudan a reutilizar valores." },
+          { id: "web-4-3", q: "¿Qué hace preventDefault() en un evento?", o: ["Evita la acción por defecto", "Recarga la web", "Borra el evento", "Duplica el contenido"], c: 0, ex: "Se usa para impedir comportamientos automáticos." },
+          { id: "web-4-4", q: "¿Qué etiqueta suele contener el contenido principal?", o: ["<main>", "<aside>", "<small>", "<em>"], c: 0, ex: "<main> contiene el contenido principal de la página." },
+          { id: "web-4-5", q: "¿Qué hace grid-template-columns?", o: ["Define columnas en CSS Grid", "Cambia el color", "Aumenta la opacidad", "Crea enlaces"], c: 0, ex: "Sirve para estructurar columnas." },
+          { id: "web-4-6", q: "¿Qué técnica reduce repeticiones en JS?", o: ["Funciones reutilizables", "Copiar y pegar", "Más alertas", "Más variables globales"], c: 0, ex: "Las funciones reutilizables mantienen el código limpio." },
+          { id: "web-4-7", q: "¿Qué es una API en desarrollo web?", o: ["Una interfaz para comunicar sistemas", "Un color de CSS", "Un navegador", "Un archivo HTML"], c: 0, ex: "API permite que aplicaciones se comuniquen." },
+          { id: "web-4-8", q: "¿Qué hace z-index?", o: ["Controla capas de superposición", "Cambia el margen", "Convierte texto en HTML", "Mide velocidad"], c: 0, ex: "z-index controla qué elemento queda encima." },
+          { id: "web-4-9", q: "¿Qué atributo ayuda a abrir archivos locales o rutas?", o: ["href", "srcset", "value", "for"], c: 0, ex: "href enlaza rutas o direcciones." },
+          { id: "web-4-10", q: "¿Qué práctica mejora la experiencia del usuario?", o: ["Interfaz clara y consistente", "Mucho texto sin estructura", "Botones ocultos", "Colores aleatorios"], c: 0, ex: "Una interfaz clara mejora la UX." },
+        ],
+        5: [
+          { id: "web-5-1", q: "¿Qué significa optimizar una web?", o: ["Hacerla más rápida y eficiente", "Poner más colores", "Quitar el navegador", "Usar menos etiquetas"], c: 0, ex: "Optimizar busca rendimiento y mejor experiencia." },
+          { id: "web-5-2", q: "¿Qué herramienta ayuda a detectar errores en consola?", o: ["DevTools", "Paint", "Calculator", "Notepad"], c: 0, ex: "Las herramientas del navegador muestran errores y depuración." },
+          { id: "web-5-3", q: "¿Qué estrategia mejora el rendimiento de imágenes?", o: ["Comprimir y usar formatos adecuados", "Duplicarlas", "Subirlas sin tamaño", "Evitar cualquier imagen"], c: 0, ex: "Reducir peso mejora la carga." },
+          { id: "web-5-4", q: "¿Qué hace async en una función?", o: ["Marca una operación asincrónica", "La convierte en CSS", "La bloquea siempre", "La hace invisible"], c: 0, ex: "async indica que la función puede trabajar con promesas." },
+          { id: "web-5-5", q: "¿Qué ventaja tiene usar una estructura semántica?", o: ["Mejor SEO y accesibilidad", "Mayor tamaño", "Menos HTML", "Más errores"], c: 0, ex: "HTML semántico ayuda a buscadores y lectores." },
+          { id: "web-5-6", q: "¿Qué hace una promesa en JavaScript?", o: ["Representa un resultado futuro", "Cambia estilos", "Crea un botón", "Es una tabla"], c: 0, ex: "Una promesa representa una operación pendiente." },
+          { id: "web-5-7", q: "¿Qué práctica evita conflictos en hojas de estilo grandes?", o: ["Orden y convenciones de nombres", "Poner todo en un solo id", "Usar colores al azar", "Evitar clases"], c: 0, ex: "Nombrar bien y organizar reduce conflictos." },
+          { id: "web-5-8", q: "¿Qué se busca con una UX fluida?", o: ["Que sea fácil, clara y agradable", "Que tenga solo texto", "Que tarde más", "Que no responda"], c: 0, ex: "La UX debe ser simple y cómoda." },
+          { id: "web-5-9", q: "¿Qué ayuda a una web a verse bien en celular?", o: ["Diseño responsive", "Tablas fijas", "Texto enorme sin ajuste", "Ancho rígido"], c: 0, ex: "Responsive adapta el contenido al móvil." },
+          { id: "web-5-10", q: "¿Qué representa una buena arquitectura front-end?", o: ["Código modular y fácil de mantener", "Más alertas", "Una sola función gigante", "Sin nombres claros"], c: 0, ex: "Arquitectura modular facilita crecer el proyecto." },
+        ],
+      },
+      ciber: {
+        1: [
+          { id: "ciber-1-1", q: "¿Qué es phishing?", o: ["Engaño para robar datos", "Un lenguaje de programación", "Una base de datos", "Un sistema operativo"], c: 0, ex: "Phishing busca engañar para obtener información." },
+          { id: "ciber-1-2", q: "¿Qué hace un firewall?", o: ["Filtra tráfico sospechoso", "Crea contraseñas", "Rompe cifrados", "Muestra anuncios"], c: 0, ex: "El firewall controla el tráfico permitido." },
+          { id: "ciber-1-3", q: "¿Qué significa HTTPS?", o: ["Conexión segura con cifrado", "Página lenta", "Protocolo de imágenes", "Texto oculto"], c: 0, ex: "HTTPS protege la comunicación entre navegador y servidor." },
+          { id: "ciber-1-4", q: "¿Qué es malware?", o: ["Software malicioso", "Software educativo", "Hardware", "Sistema de respaldo"], c: 0, ex: "Malware incluye programas dañinos." },
+          { id: "ciber-1-5", q: "¿Qué práctica ayuda a proteger una cuenta?", o: ["Usar contraseñas fuertes", "Compartirla", "Repetir la misma en todo", "Escribirla en público"], c: 0, ex: "Contraseñas fuertes reducen riesgos." },
+          { id: "ciber-1-6", q: "¿Qué es un antivirus?", o: ["Programa que detecta y elimina amenazas", "Un navegador", "Una red social", "Un monitor"], c: 0, ex: "El antivirus busca software malicioso." },
+          { id: "ciber-1-7", q: "¿Qué se recomienda para evitar fraudes en enlaces?", o: ["Verificar la dirección web", "Abrir todo sin revisar", "Compartir contraseñas", "Desactivar el navegador"], c: 0, ex: "Revisar el enlace ayuda a detectar engaños." },
+          { id: "ciber-1-8", q: "¿Qué es una actualización de seguridad?", o: ["Corrección para vulnerabilidades", "Un cambio de color", "Un virus", "Un anuncio"], c: 0, ex: "Las actualizaciones corrigen fallos y protegen." },
+          { id: "ciber-1-9", q: "¿Qué significa autenticación?", o: ["Verificar identidad", "Borrar archivos", "Cifrar imágenes", "Crear carpetas"], c: 0, ex: "Autenticación confirma quién eres." },
+          { id: "ciber-1-10", q: "¿Qué es una copia de seguridad?", o: ["Respaldo de datos", "Un ataque", "Un juego", "Una alerta"], c: 0, ex: "Un backup protege tus datos ante pérdidas." },
+        ],
+        2: [
+          { id: "ciber-2-1", q: "¿Qué es un vector de ataque?", o: ["La forma en que entra una amenaza", "Un firewall", "Un formato de archivo", "Un navegador"], c: 0, ex: "Es el camino usado para atacar." },
+          { id: "ciber-2-2", q: "¿Qué es la ingeniería social?", o: ["Manipular personas para obtener información", "Programar robots", "Crear antivirus", "Diseñar redes"], c: 0, ex: "Busca engañar a la persona, no al sistema." },
+          { id: "ciber-2-3", q: "¿Qué técnica protege datos al enviarlos?", o: ["Cifrado", "Cambio de nombre", "Impresión", "Recorte"], c: 0, ex: "Cifrar evita que se lean fácilmente." },
+          { id: "ciber-2-4", q: "¿Qué hace un gestor de contraseñas?", o: ["Guarda y genera claves seguras", "Desinstala apps", "Rompe cifrados", "Bloquea pantallas"], c: 0, ex: "Ayuda a usar contraseñas únicas y seguras." },
+          { id: "ciber-2-5", q: "¿Qué es un ataque de fuerza bruta?", o: ["Probar muchas contraseñas", "Tener una red lenta", "Usar un fondo oscuro", "Cambiar de navegador"], c: 0, ex: "Se prueban muchas combinaciones hasta encontrar una." },
+          { id: "ciber-2-6", q: "¿Qué es una vulnerabilidad?", o: ["Falla que puede ser explotada", "Una contraseña", "Un antivirus", "Un backup"], c: 0, ex: "Una vulnerabilidad es una debilidad." },
+          { id: "ciber-2-7", q: "¿Qué ayuda más a una navegación segura?", o: ["No abrir archivos sospechosos", "Usar la misma clave en todos lados", "Ignorar alertas", "Compartir sesiones"], c: 0, ex: "Evitar archivos dudosos reduce el riesgo." },
+          { id: "ciber-2-8", q: "¿Qué es el doble factor de autenticación?", o: ["Usar dos pruebas de identidad", "Usar dos navegadores", "Cambiar de pantalla", "Tener dos cuentas iguales"], c: 0, ex: "Agrega una verificación extra." },
+          { id: "ciber-2-9", q: "¿Qué busca el análisis de riesgos?", o: ["Detectar amenazas y su impacto", "Cambiar íconos", "Aumentar volumen", "Duplicar archivos"], c: 0, ex: "Permite prevenir problemas antes de que ocurran." },
+          { id: "ciber-2-10", q: "¿Qué se recomienda hacer con mensajes urgentes sospechosos?", o: ["Verificarlos antes de actuar", "Responder con datos", "Compartirlos", "Ignorarlos siempre"], c: 0, ex: "La verificación evita caer en engaños." },
+        ],
+        3: [
+          { id: "ciber-3-1", q: "¿Qué es un exploit?", o: ["Aprovechar una vulnerabilidad", "Un antivirus", "Un cable de red", "Una carpeta"], c: 0, ex: "Un exploit usa una falla para atacar." },
+          { id: "ciber-3-2", q: "¿Qué es el principio de mínimo privilegio?", o: ["Dar solo permisos necesarios", "Dar acceso total", "Usar una clave corta", "No usar cuentas"], c: 0, ex: "Reduce el daño si algo falla." },
+          { id: "ciber-3-3", q: "¿Qué es un registro de auditoría?", o: ["Historial de acciones y eventos", "Una contraseña", "Una imagen", "Un virus"], c: 0, ex: "Sirve para revisar qué ocurrió." },
+          { id: "ciber-3-4", q: "¿Qué protege mejor un dispositivo público?", o: ["Cerrar sesión siempre", "Guardar claves en pantalla", "Compartir el usuario", "Desactivar pantalla"], c: 0, ex: "Cerrar sesión evita accesos no autorizados." },
+          { id: "ciber-3-5", q: "¿Qué es spoofing?", o: ["Suplantar identidad o origen", "Actualizar software", "Crear respaldos", "Instalar drivers"], c: 0, ex: "Spoofing intenta hacerse pasar por algo legítimo." },
+          { id: "ciber-3-6", q: "¿Qué es un patch?", o: ["Corrección de software", "Un malware", "Una carpeta", "Un teclado"], c: 0, ex: "Un parche corrige errores o brechas." },
+          { id: "ciber-3-7", q: "¿Qué significa 'seguridad por capas'?", o: ["Usar varias barreras de protección", "Confiar solo en una contraseña", "Eliminar el antivirus", "Abrir puertos"], c: 0, ex: "Combina varias defensas para mayor protección." },
+          { id: "ciber-3-8", q: "¿Qué se debe revisar antes de dar permisos a una app?", o: ["Qué acceso solicita", "Solo su color", "La hora", "El nombre corto"], c: 0, ex: "Revisar permisos ayuda a cuidar privacidad." },
+          { id: "ciber-3-9", q: "¿Qué es una red segura?", o: ["Red con controles y cifrado", "Red sin contraseñas", "Red pública abierta", "Red sin reglas"], c: 0, ex: "La seguridad depende de control y cifrado." },
+          { id: "ciber-3-10", q: "¿Cuál es una buena práctica ante un USB desconocido?", o: ["No conectarlo sin revisar", "Abrirlo de inmediato", "Compartirlo", "Formatear al azar"], c: 0, ex: "Dispositivos desconocidos pueden traer amenazas." },
+        ],
+        4: [
+          { id: "ciber-4-1", q: "¿Qué hace la segmentación de red?", o: ["Divide la red para reducir riesgos", "Aumenta el ruido", "Quita contraseñas", "Cambia colores"], c: 0, ex: "Segmentar limita el alcance de incidentes." },
+          { id: "ciber-4-2", q: "¿Qué es una política de seguridad?", o: ["Reglas para proteger sistemas", "Un antivirus", "Un juego", "Un monitor"], c: 0, ex: "Define qué se permite y qué no." },
+          { id: "ciber-4-3", q: "¿Qué es un honeypot?", o: ["Señuelo para atraer ataques", "Un sistema de archivos", "Una contraseña", "Un cifrado"], c: 0, ex: "Sirve para detectar y estudiar amenazas." },
+          { id: "ciber-4-4", q: "¿Qué reduce el impacto de una intrusión?", o: ["Respuesta rápida y respaldo", "Ignorarla", "Publicarla", "Eliminar logs"], c: 0, ex: "Actuar pronto ayuda a limitar daños." },
+          { id: "ciber-4-5", q: "¿Qué hace el hardening?", o: ["Endurecer la configuración de seguridad", "Bajar brillo", "Cambiar de fondo", "Borrar cuentas"], c: 0, ex: "Se ajusta el sistema para hacerlo más seguro." },
+          { id: "ciber-4-6", q: "¿Qué es el ransomware?", o: ["Malware que secuestra datos", "Un navegador", "Un backup", "Un firewall"], c: 0, ex: "Bloquea archivos y pide rescate." },
+          { id: "ciber-4-7", q: "¿Qué práctica mejora la privacidad en línea?", o: ["Compartir menos datos personales", "Poner todo público", "Usar una sola clave", "Aceptar todo"], c: 0, ex: "Menos exposición, más privacidad." },
+          { id: "ciber-4-8", q: "¿Qué objetivo tiene la administración de parches?", o: ["Corregir fallas a tiempo", "Aumentar publicidad", "Cortar internet", "Borrar cuentas"], c: 0, ex: "Mantener actualizado reduce vulnerabilidades." },
+          { id: "ciber-4-9", q: "¿Qué hace un IDS?", o: ["Detecta actividades sospechosas", "Imprime reportes", "Cifra fotos", "Cambia contraseñas"], c: 0, ex: "IDS significa sistema de detección de intrusos." },
+          { id: "ciber-4-10", q: "¿Qué debe tener una respuesta a incidentes?", o: ["Pasos claros y responsables", "Solo memes", "Más pop-ups", "Nada escrito"], c: 0, ex: "Un plan definido acelera la reacción." },
+        ],
+        5: [
+          { id: "ciber-5-1", q: "¿Qué significa threat intelligence?", o: ["Información útil sobre amenazas", "Un antivirus", "Un cable", "Un usuario"], c: 0, ex: "Ayuda a anticipar riesgos y patrones." },
+          { id: "ciber-5-2", q: "¿Qué es la superficie de ataque?", o: ["Puntos que pueden ser atacados", "Un diseño gráfico", "Un servidor DNS", "Una carpeta"], c: 0, ex: "Menos superficie, menos oportunidades para atacar." },
+          { id: "ciber-5-3", q: "¿Qué es una política de contraseñas robusta?", o: ["Reglas para usar claves fuertes", "Usar la misma contraseña", "Claves cortas", "No bloquear cuentas"], c: 0, ex: "Favorece contraseñas seguras y únicas." },
+          { id: "ciber-5-4", q: "¿Qué es un sandbox?", o: ["Entorno aislado para pruebas", "Un virus", "Una clave", "Un router"], c: 0, ex: "Aísla para probar sin afectar el sistema." },
+          { id: "ciber-5-5", q: "¿Qué hace la detección de anomalías?", o: ["Busca comportamientos extraños", "Borra logs", "Cambia el idioma", "Apaga la red"], c: 0, ex: "Detecta patrones diferentes a lo normal." },
+          { id: "ciber-5-6", q: "¿Qué ayuda más a la seguridad de una empresa?", o: ["Capacitación y controles", "Confiar en la suerte", "Quitar políticas", "No revisar accesos"], c: 0, ex: "La prevención y formación son clave." },
+          { id: "ciber-5-7", q: "¿Qué es un control de acceso?", o: ["Regla que define quién entra", "Un fondo de pantalla", "Un teclado", "Un videojuego"], c: 0, ex: "Define permisos y restricciones." },
+          { id: "ciber-5-8", q: "¿Qué se busca con la trazabilidad?", o: ["Rastrear acciones y cambios", "Ocultar eventos", "Cambiar iconos", "Eliminar registros"], c: 0, ex: "Permite seguir el historial de actividades." },
+          { id: "ciber-5-9", q: "¿Qué mejora una cultura de seguridad?", o: ["Hábitos constantes y conscientes", "Abrir todo sin pensar", "Reutilizar claves", "Ignorar avisos"], c: 0, ex: "La seguridad también depende de hábitos." },
+          { id: "ciber-5-10", q: "¿Qué caracteriza a una defensa madura?", o: ["Prevención, detección y respuesta", "Solo antivirus", "Solo contraseña", "Solo un firewall"], c: 0, ex: "La defensa completa cubre varias etapas." },
+        ],
+      },
+      bd: {
+        1: [
+          { id: "bd-1-1", q: "¿Qué hace SELECT en SQL?", o: ["Consultar datos", "Eliminar datos", "Crear tabla", "Cambiar servidor"], c: 0, ex: "SELECT se usa para consultar información." },
+          { id: "bd-1-2", q: "¿Qué hace INSERT?", o: ["Agregar registros", "Borrar registros", "Ordenar columnas", "Crear claves"], c: 0, ex: "INSERT agrega datos nuevos." },
+          { id: "bd-1-3", q: "¿Qué hace DELETE?", o: ["Eliminar registros", "Buscar datos", "Actualizar tablas", "Mostrar columnas"], c: 0, ex: "DELETE elimina filas." },
+          { id: "bd-1-4", q: "¿Qué es una tabla?", o: ["Estructura donde se guardan datos", "Un botón", "Un navegador", "Un archivo de imagen"], c: 0, ex: "La tabla organiza datos en filas y columnas." },
+          { id: "bd-1-5", q: "¿Qué es una primary key?", o: ["Identificador único", "Un color", "Una imagen", "Una consulta"], c: 0, ex: "La llave primaria identifica cada registro." },
+          { id: "bd-1-6", q: "¿Qué hace UPDATE?", o: ["Modificar registros", "Agregar columnas", "Eliminar tablas", "Crear índices"], c: 0, ex: "UPDATE cambia información existente." },
+          { id: "bd-1-7", q: "¿Qué es una base de datos?", o: ["Conjunto organizado de datos", "Un teclado", "Un tipo de red", "Una imagen"], c: 0, ex: "Una BD almacena información estructurada." },
+          { id: "bd-1-8", q: "¿Qué son filas?", o: ["Registros", "Columnas", "Consultas", "Llaves"], c: 0, ex: "Las filas suelen representar registros." },
+          { id: "bd-1-9", q: "¿Qué son columnas?", o: ["Campos", "Registros", "Claves", "Funciones"], c: 0, ex: "Las columnas guardan tipos de datos." },
+          { id: "bd-1-10", q: "¿Qué hace WHERE?", o: ["Filtra registros", "Crea tablas", "Borra todo", "Ordena el servidor"], c: 0, ex: "WHERE sirve para filtrar datos." },
+        ],
+        2: [
+          { id: "bd-2-1", q: "¿Qué hace ORDER BY?", o: ["Ordena resultados", "Elimina columnas", "Duplica tablas", "Cierra la sesión"], c: 0, ex: "ORDER BY ordena la salida." },
+          { id: "bd-2-2", q: "¿Qué significa NOT NULL?", o: ["El campo no puede estar vacío", "El campo es de texto", "El campo se borra", "El campo es único"], c: 0, ex: "NOT NULL obliga a poner valor." },
+          { id: "bd-2-3", q: "¿Qué hace DISTINCT?", o: ["Quita duplicados", "Agrega valores", "Crea índices", "Hace copias"], c: 0, ex: "DISTINCT muestra valores únicos." },
+          { id: "bd-2-4", q: "¿Qué es una foreign key?", o: ["Llave que relaciona tablas", "Un tipo de consulta", "Un dato temporal", "Un índice visual"], c: 0, ex: "Relaciona una tabla con otra." },
+          { id: "bd-2-5", q: "¿Qué hace JOIN?", o: ["Une datos de varias tablas", "Borra registros", "Crea usuarios", "Encripta archivos"], c: 0, ex: "JOIN combina información relacionada." },
+          { id: "bd-2-6", q: "¿Para qué sirve LIMIT?", o: ["Limitar cantidad de resultados", "Borrar filas", "Crear columnas", "Cambiar contraseña"], c: 0, ex: "LIMIT restringe el número de filas." },
+          { id: "bd-2-7", q: "¿Qué es un índice en base de datos?", o: ["Estructura para acelerar búsquedas", "Una fila", "Una consulta", "Un backup"], c: 0, ex: "Los índices mejoran la velocidad de búsqueda." },
+          { id: "bd-2-8", q: "¿Qué hace ALTER TABLE?", o: ["Modifica la estructura", "Copia la tabla", "Elimina el servidor", "Inserta filas"], c: 0, ex: "ALTER TABLE cambia la estructura." },
+          { id: "bd-2-9", q: "¿Qué es un esquema?", o: ["Organización lógica de la BD", "Un reporte", "Un error", "Una imagen"], c: 0, ex: "El esquema define la organización de datos." },
+          { id: "bd-2-10", q: "¿Qué hace LIKE?", o: ["Busca patrones", "Ordena columnas", "Elimina tablas", "Cifra datos"], c: 0, ex: "LIKE sirve para búsquedas con patrón." },
+        ],
+        3: [
+          { id: "bd-3-1", q: "¿Qué es la normalización?", o: ["Organizar datos para reducir redundancia", "Duplicar tablas", "Borrar campos", "Cambiar de color"], c: 0, ex: "La normalización mejora el diseño de la base." },
+          { id: "bd-3-2", q: "¿Qué es una transacción?", o: ["Conjunto de operaciones como una sola unidad", "Una imagen", "Una fila", "Una consulta simple"], c: 0, ex: "Las transacciones agrupan cambios importantes." },
+          { id: "bd-3-3", q: "¿Qué significa ACID?", o: ["Propiedades de transacciones confiables", "Tipo de consulta", "Tabla temporal", "Clave primaria"], c: 0, ex: "ACID describe transacciones seguras y consistentes." },
+          { id: "bd-3-4", q: "¿Qué hace GROUP BY?", o: ["Agrupa filas por un criterio", "Crea tablas", "Elimina duplicados siempre", "Ordena archivos"], c: 0, ex: "GROUP BY agrupa para resumir datos." },
+          { id: "bd-3-5", q: "¿Qué función cuenta registros?", o: ["COUNT", "SUM", "AVG", "MAX"], c: 0, ex: "COUNT devuelve la cantidad de filas." },
+          { id: "bd-3-6", q: "¿Qué hace AVG?", o: ["Calcula promedio", "Cuenta filas", "Elimina registros", "Ordena resultados"], c: 0, ex: "AVG calcula un promedio." },
+          { id: "bd-3-7", q: "¿Qué hace SUM?", o: ["Suma valores", "Ordena columnas", "Borra tablas", "Filtra filas"], c: 0, ex: "SUM agrega valores numéricos." },
+          { id: "bd-3-8", q: "¿Qué es una relación 1 a muchos?", o: ["Un registro se asocia con varios de otro tipo", "Todos con todos", "Solo una tabla", "Sin conexión"], c: 0, ex: "Un elemento puede relacionarse con varios." },
+          { id: "bd-3-9", q: "¿Qué es un trigger?", o: ["Acción automática ante un evento", "Una tabla", "Un campo", "Un índice"], c: 0, ex: "Los triggers se disparan automáticamente." },
+          { id: "bd-3-10", q: "¿Qué hace HAVING?", o: ["Filtra grupos", "Filtra columnas", "Crea tablas", "Inserta datos"], c: 0, ex: "HAVING se usa con grupos agregados." },
+        ],
+        4: [
+          { id: "bd-4-1", q: "¿Qué es una vista (VIEW)?", o: ["Consulta guardada como tabla virtual", "Una fila", "Una contraseña", "Un servidor"], c: 0, ex: "Una VIEW simplifica consultas complejas." },
+          { id: "bd-4-2", q: "¿Qué es una clave candidata?", o: ["Atributo que podría ser llave única", "Campo vacío", "Consulta especial", "Tipo de tabla"], c: 0, ex: "Puede identificar de forma única un registro." },
+          { id: "bd-4-3", q: "¿Qué mejora el rendimiento en búsquedas frecuentes?", o: ["Índices", "Más columnas", "Más duplicados", "Menos relaciones"], c: 0, ex: "Los índices aceleran consultas." },
+          { id: "bd-4-4", q: "¿Qué son datos relacionales?", o: ["Datos conectados entre tablas", "Datos de una imagen", "Datos sin estructura", "Datos sin campos"], c: 0, ex: "Relacional significa que hay relaciones entre tablas." },
+          { id: "bd-4-5", q: "¿Qué función devuelve el valor más alto?", o: ["MAX", "MIN", "AVG", "COUNT"], c: 0, ex: "MAX obtiene el máximo." },
+          { id: "bd-4-6", q: "¿Qué función devuelve el valor más bajo?", o: ["MIN", "SUM", "GROUP", "LIKE"], c: 0, ex: "MIN obtiene el mínimo." },
+          { id: "bd-4-7", q: "¿Qué ayuda en integridad referencial?", o: ["Foreign key", "Color", "Orden", "Texto"], c: 0, ex: "Las llaves foráneas mantienen relaciones válidas." },
+          { id: "bd-4-8", q: "¿Qué hace TRUNCATE?", o: ["Vacía una tabla rápidamente", "Actualiza una fila", "Ordena resultados", "Cifra datos"], c: 0, ex: "TRUNCATE elimina todos los registros de una tabla." },
+          { id: "bd-4-9", q: "¿Qué es una consulta anidada?", o: ["Una consulta dentro de otra", "Una tabla vacía", "Un campo único", "Una relación 1:1"], c: 0, ex: "Las subconsultas se usan dentro de otra consulta." },
+          { id: "bd-4-10", q: "¿Qué caracteriza un modelo bien diseñado?", o: ["Consistencia y poca redundancia", "Muchos datos repetidos", "Sin llaves", "Sin relaciones"], c: 0, ex: "Un buen diseño evita redundancia y errores." },
+        ],
+        5: [
+          { id: "bd-5-1", q: "¿Qué busca la optimización de consultas?", o: ["Mejorar rapidez y consumo", "Aumentar duplicados", "Borrar claves", "Cambiar el nombre"], c: 0, ex: "Optimizar mejora el rendimiento." },
+          { id: "bd-5-2", q: "¿Qué es escalabilidad?", o: ["Capacidad de crecer con más datos", "Eliminar tablas", "Reducir usuarios", "Cambiar idioma"], c: 0, ex: "Una base escalable soporta más carga." },
+          { id: "bd-5-3", q: "¿Qué es una partición?", o: ["Dividir datos para administrarlos mejor", "Un error", "Una consulta", "Un trigger"], c: 0, ex: "Particionar ayuda con grandes volúmenes." },
+          { id: "bd-5-4", q: "¿Qué es un backup incremental?", o: ["Copia solo cambios recientes", "Copia todo siempre", "Elimina copias", "Duplica índices"], c: 0, ex: "Guarda únicamente lo modificado." },
+          { id: "bd-5-5", q: "¿Qué se busca con la alta disponibilidad?", o: ["Servicio siempre accesible", "Más errores", "Menos seguridad", "Menos datos"], c: 0, ex: "La disponibilidad minimiza caídas." },
+          { id: "bd-5-6", q: "¿Qué es un plan de recuperación?", o: ["Procedimiento ante fallos graves", "Un reporte", "Una vista", "Una columna"], c: 0, ex: "Ayuda a restaurar el servicio rápido." },
+          { id: "bd-5-7", q: "¿Qué hace el monitoreo de BD?", o: ["Revisar salud y rendimiento", "Cambiar colores", "Borrar tablas", "Duplicar usuarios"], c: 0, ex: "Monitorear permite detectar problemas temprano." },
+          { id: "bd-5-8", q: "¿Qué es consistencia en bases de datos?", o: ["Que los datos sean válidos y coherentes", "Que tengan muchos colores", "Que se borren solos", "Que sean invisibles"], c: 0, ex: "La consistencia mantiene reglas correctas." },
+          { id: "bd-5-9", q: "¿Qué ayuda a evitar corrupción de datos?", o: ["Transacciones y validación", "Más duplicados", "Menos llaves", "Cambiar nombres"], c: 0, ex: "Transacciones seguras y validación ayudan mucho." },
+          { id: "bd-5-10", q: "¿Qué describe mejor una buena arquitectura de datos?", o: ["Claridad, seguridad y eficiencia", "Caos y repetición", "Sin estructura", "Solo tablas enormes"], c: 0, ex: "Una arquitectura sólida ordena y protege la información." },
+        ],
+      },
+    };
+    return base[field];
+  }
+
+  function getStored(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+    catch { return {}; }
+  }
+
+  function saveStored(){
+    if(!state.user) return;
+    const db = getStored();
+    db[state.user.correo] = {
+      nombre: state.user.nombre,
+      correo: state.user.correo,
+      activeField: state.activeField,
+      data: state.data,
+      lastSeen: Date.now(),
+    };
+    localStorage.setItem(LS_KEY, JSON.stringify(db));
+  }
+
+  function loadUser(correo){
+    const db = getStored();
+    return db[correo] || null;
+  }
+
+  function fieldState(field){
+    return state.data[field];
+  }
+
+  function currentLevelData(){
+    return fieldState(state.activeField);
+  }
+
+  function remainingQuestionsForLevel(field, level){
+    const all = bancoPorNivel(field)[level];
+    const asked = fieldState(field).askedIdsByLevel[level] || [];
+    return all.filter(q => !asked.includes(q.id));
+  }
+
+  function pickQuestion(field, level){
+    const remaining = remainingQuestionsForLevel(field, level);
+    if(remaining.length === 0) return null;
+    const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+    return chosen;
+  }
+
+  function shuffle(arr){
+    const a = [...arr];
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function setPanelsLoggedIn(show){
+    [els.dashboardPanel, els.fieldsPanel, els.gamePanel, els.levelsPanel, els.historyPanel].forEach(p => p.classList.toggle("hide", !show));
+  }
+
+  function updateStats(){
+    if(!state.user || !state.activeField) return;
+    const st = currentLevelData();
+    const theme = themes[state.activeField];
+    els.perfilResumen.textContent = `${state.user.nombre} · ${theme.icon} ${theme.label}`;
+    els.statCampo.textContent = theme.label;
+    els.statNivel.textContent = `${st.level}/5`;
+    els.statXp.textContent = `${st.xp}`;
+    els.statRespuestas.textContent = `${st.answeredTotal}`;
+    els.badgeCampo.textContent = `${theme.icon} ${theme.label}`;
+    els.badgeNivel.textContent = `Nivel ${st.level} de 5`;
+    els.progressText.textContent = `${st.currentIndex}/10`;
+    els.progressLabel.textContent = `Progreso del nivel ${st.level}`;
+    els.progressFill.style.width = `${Math.min((st.currentIndex / 10) * 100, 100)}%`;
+
+    els.miniProgress.innerHTML = "";
+    for(let i = 1; i <= 5; i++){
+      const div = document.createElement("div");
+      div.className = "chip";
+      div.textContent = st.completedLevels.includes(i) ? `Bloque ${i} ✓` : (i === st.level ? `Bloque ${i} ●` : `Bloque ${i}`);
+      els.miniProgress.appendChild(div);
+    }
+
+    els.levelBubbles.innerHTML = "";
+    for(let i = 1; i <= 5; i++){
+      const b = document.createElement("div");
+      b.className = "bubble";
+      if(st.completedLevels.includes(i)) b.classList.add("done");
+      if(i === st.level) b.classList.add("active");
+      b.textContent = `Nivel ${i}`;
+      els.levelBubbles.appendChild(b);
+    }
+
+    renderHistory();
+    renderQuestion();
+    highlightFieldCards();
+  }
+
+  function renderHistory(){
+    const st = currentLevelData();
+    const items = [...st.history].slice(-6).reverse();
+    els.historyList.innerHTML = items.length ? "" : `<div class="history-item"><strong>Sin actividad aún</strong><span>Contesta preguntas para ver tu registro aquí.</span></div>`;
+    items.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "history-item";
+      div.innerHTML = `<strong>${item.title}</strong><span>${item.detail}</span>`;
+      els.historyList.appendChild(div);
+    });
+  }
+
+  function highlightFieldCards(){
+    document.querySelectorAll(".field-card").forEach(card => {
+      card.classList.toggle("active", card.dataset.field === state.activeField);
+    });
+  }
+
+  function renderQuestion(){
+    if(!state.user || !state.activeField){
+      els.pregunta.textContent = "Elige un campo para comenzar.";
+      els.opciones.innerHTML = "";
+      els.feedback.textContent = "Cada campo tiene su propio progreso y temática.";
+      els.btnAnterior.disabled = true;
+      return;
+    }
+
+    const st = currentLevelData();
+    const theme = themes[state.activeField];
+
+    if(st.level > 5 || st.finished){
+      endGame(`🏆 Has completado ${theme.label}`, `Terminaste los 5 niveles de ${theme.label}. Puedes cambiar de campo o reiniciar para seguir practicando.`);
+      return;
+    }
+
+    if(!state.currentQuestion || state.currentQuestion.field !== state.activeField || state.currentQuestion.level !== st.level){
+      const q = pickQuestion(state.activeField, st.level);
+      if(!q){
+        st.completedLevels = Array.from(new Set([...st.completedLevels, st.level]));
+        if(st.level >= 5){
+          st.finished = true;
+          saveStored();
+          endGame(`🏆 ${theme.label} completo`, `Ya completaste los 5 bloques de ${theme.label}. Puedes explorar otro campo cuando quieras.`);
+          return;
+        }
+        st.level += 1;
+        st.currentIndex = 0;
+        saveStored();
+        state.currentQuestion = null;
+        updateStats();
+        return renderQuestion();
+      }
+      state.currentQuestion = { ...q, field: state.activeField, level: st.level };
+      state.showAnswerState = false;
+    }
+
+    const q = state.currentQuestion;
+    const answered = !!st.answeredMapByLevel[st.level][q.id];
+    const options = shuffle(q.o.map((text, idx) => ({ text, idx })));
+
+    els.pregunta.textContent = q.q;
+    els.badgeRonda.textContent = `Pregunta ${Math.min(st.currentIndex + 1, 10)} de 10`;
+    els.feedback.textContent = answered
+      ? `Ya resolviste esta pregunta. Puedes avanzar o cambiar de campo.`
+      : `Responde una sola vez. Al volver atrás, no te pedirá repetirla.`;
+
+    els.opciones.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt.text;
+      if(answered){
+        btn.classList.add("locked");
+        if(opt.idx === q.c) btn.classList.add("correct");
+      } else {
+        btn.onclick = () => answerQuestion(opt.idx === q.c, opt.text);
+      }
+      els.opciones.appendChild(btn);
+    });
+
+    els.btnAnterior.disabled = st.currentIndex <= 0;
+    updateStats();
+  }
+
+  function answerQuestion(isCorrect, selectedText){
+    const st = currentLevelData();
+    const q = state.currentQuestion;
+    if(!q) return;
+    if(st.answeredMapByLevel[st.level][q.id]) return;
+
+    st.askedIdsByLevel[st.level] = st.askedIdsByLevel[st.level] || [];
+    if(!st.askedIdsByLevel[st.level].includes(q.id)) st.askedIdsByLevel[st.level].push(q.id);
+    st.answeredMapByLevel[st.level][q.id] = { correct: isCorrect, answer: selectedText, time: Date.now() };
+
+    st.answeredTotal += 1;
+
+    if(isCorrect){
+      st.correctTotal += 1;
+      st.xp += 10 + (st.level * 2);
+      els.feedback.innerHTML = `✅ Correcto. ${q.ex}`;
+      addHistory(`Correcta · ${themes[state.activeField].label}`, q.q);
+    } else {
+      st.incorrectTotal += 1;
+      st.xp = Math.max(0, st.xp - 2);
+      els.feedback.innerHTML = `❌ Incorrecto. ${q.ex}`;
+      addHistory(`Incorrecta · ${themes[state.activeField].label}`, q.q);
+    }
+
+    st.currentIndex += 1;
+    saveStored();
+
+    const answeredCount = st.currentIndex;
+    const finishedLevel = answeredCount >= 10;
+
+    state.currentQuestion = null;
+
+    if(finishedLevel){
+      st.completedLevels = Array.from(new Set([...st.completedLevels, st.level]));
+      if(st.level >= 5){
+        st.finished = true;
+        saveStored();
+        updateStats();
+        endGame(`🏆 ${themes[state.activeField].label} completado`, `Terminaste los 5 niveles de ${themes[state.activeField].label}. Ya puedes cambiar de campo o reiniciar.`);
+        return;
+      }
+      st.level += 1;
+      st.currentIndex = 0;
+      st.askedIdsByLevel[st.level] = st.askedIdsByLevel[st.level] || [];
+      st.answeredMapByLevel[st.level] = st.answeredMapByLevel[st.level] || {};
+      st.history.push({ title: `Subiste al nivel ${st.level}`, detail: `${themes[state.activeField].label} desbloqueado con mejor dificultad.` });
+    }
+
+    updateStats();
+    setTimeout(() => {
+      renderQuestion();
+    }, 220);
+  }
+
+  function addHistory(title, detail){
+    const st = currentLevelData();
+    st.history.push({ title, detail: detail.length > 64 ? detail.slice(0, 64) + "..." : detail });
+    if(st.history.length > 20) st.history.shift();
+  }
+
+  function endGame(title, text){
+    els.finalTitle.textContent = title;
+    els.finalText.textContent = text;
+    els.finalScreen.style.display = "flex";
+    saveStored();
+  }
+
+  function closeFinal(){
+    els.finalScreen.style.display = "none";
+  }
+
+  function resetField(field){
+    const st = state.data[field];
+    Object.assign(st, defaultUserState()[field]);
+    st.history.push({ title: "Campo reiniciado", detail: `Se reinició el progreso de ${themes[field].label}.` });
+    if(state.activeField === field){
+      state.currentQuestion = null;
+      updateStats();
+    }
+    saveStored();
+  }
+
+  function resetAll(){
+    if(!state.user) return;
+    state.data = defaultUserState();
+    state.activeField = null;
+    state.currentQuestion = null;
+    closeFinal();
+    saveStored();
+    updateDashboardOnly();
+    renderQuestion();
+    highlightFieldCards();
+  }
+
+  function updateDashboardOnly(){
+    setPanelsLoggedIn(true);
+    if(!state.activeField){
+      els.statCampo.textContent = "—";
+      els.statNivel.textContent = "—";
+      els.statXp.textContent = "—";
+      els.statRespuestas.textContent = "—";
+      els.perfilResumen.textContent = state.user ? `${state.user.nombre}` : "Sin perfil";
+      els.progressFill.style.width = "0%";
+      els.progressText.textContent = "0/10";
+      els.progressLabel.textContent = "Progreso del nivel";
+      els.levelBubbles.innerHTML = Array.from({length:5}, (_,i)=>`<div class=\"bubble\">Nivel ${i+1}</div>`).join("");
+      els.historyList.innerHTML = `<div class="history-item"><strong>Selecciona un campo</strong><span>Web, Ciberseguridad o Base de datos.</span></div>`;
+      els.pregunta.textContent = "Elige un campo para comenzar.";
+      els.opciones.innerHTML = "";
+      els.feedback.textContent = "Puedes cambiar de campo en cualquier momento.";
+      return;
+    }
+    updateStats();
+  }
+
+  function enterGame(){
+    const nombre = els.nombre.value.trim();
+    const correo = els.correo.value.trim();
+    if(!nombre || !correo){
+      alert("Completa nombre y correo.");
+      return;
+    }
+
+    state.user = { nombre, correo };
+    const saved = loadUser(correo);
+    if(saved && saved.data){
+      state.data = saved.data;
+      state.activeField = saved.activeField || saved.data.lastField || null;
+    } else {
+      state.data = defaultUserState();
+      state.activeField = null;
+    }
+
+    document.getElementById("loginPanel").classList.add("hide");
+    updateDashboardOnly();
+    if(state.activeField){
+      switchField(state.activeField, true);
+    }
+  }
+
+  function switchField(field, silent = false){
+    state.activeField = field;
+    state.data.lastField = field;
+    state.currentQuestion = null;
+    state.data[field].history.push({ title: `Entraste a ${themes[field].label}`, detail: `Continúas en el bloque ${state.data[field].level}.` });
+    saveStored();
+    updateDashboardOnly();
+    document.getElementById("loginPanel").classList.remove("hide");
+    if(!document.getElementById("dashboardPanel").classList.contains("hide")){
+      if(!silent) closeFinal();
+    }
+    if(!silent) {
+      els.gamePanel.classList.remove("hide");
+    }
+  }
+
+  function changeFieldView(){
+    els.fieldsPanel.classList.remove("hide");
+    els.gamePanel.classList.add("hide");
+    closeFinal();
+  }
+
+  function backQuestion(){
+    const st = currentLevelData();
+    if(!state.activeField || st.currentIndex <= 0) return;
+    st.currentIndex -= 1;
+    const levelQuestions = bancoPorNivel(state.activeField)[st.level];
+    const asked = st.askedIdsByLevel[st.level] || [];
+    const id = asked[Math.min(st.currentIndex, asked.length - 1)];
+    const q = levelQuestions.find(item => item.id === id);
+    if(q){
+      state.currentQuestion = { ...q, field: state.activeField, level: st.level };
+    }
+    saveStored();
+    updateStats();
+  }
+
+  // Eventos
+  els.btnEntrar.addEventListener("click", enterGame);
+  els.btnAnterior.addEventListener("click", backQuestion);
+  els.btnCambiarCampo.addEventListener("click", changeFieldView);
+  els.btnReiniciarJuego.addEventListener("click", () => {
+    if(confirm("¿Reiniciar todo el progreso?")) resetAll();
+  });
+  els.btnResetCampo.addEventListener("click", () => {
+    if(!state.activeField) return;
+    if(confirm(`¿Reiniciar solo ${themes[state.activeField].label}?`)){
+      resetField(state.activeField);
+      updateDashboardOnly();
+      renderQuestion();
+    }
+  });
+  els.btnGuardarTodo.addEventListener("click", () => {
+    saveStored();
+    els.feedback.textContent = "✅ Progreso guardado.";
+  });
+  els.btnVolverJugar.addEventListener("click", () => {
+    closeFinal();
+    if(state.activeField) renderQuestion();
+  });
+  els.btnCerrarFinal.addEventListener("click", closeFinal);
+
+  document.querySelectorAll(".field-card").forEach(card => {
+    card.addEventListener("click", () => {
+      if(!state.user){
+        alert("Primero entra con tu nombre y correo.");
+        return;
+      }
+      els.fieldsPanel.classList.add("hide");
+      els.gamePanel.classList.remove("hide");
+      switchField(card.dataset.field);
+      renderQuestion();
+    });
+  });
+
+  // restaurar si el correo ya existe al cargar, pero sin forzar inicio
+  window.addEventListener("beforeunload", saveStored);
+
+  // Pantalla inicio videojuego
+  const introScreen = document.getElementById("introScreen");
+  const btnStartGame = document.getElementById("btnStartGame");
+
+  btnStartGame.addEventListener("click", () => {
+    introScreen.style.transition = ".8s";
+    introScreen.style.opacity = "0";
+    introScreen.style.pointerEvents = "none";
+
+    setTimeout(() => {
+      introScreen.style.display = "none";
+    }, 800);
+  });
+
+  // Partículas animadas
+  const particles = document.getElementById("particles");
+
+  for(let i=0;i<70;i++){
+    const p = document.createElement("div");
+    p.className = "particle";
+
+    p.style.left = Math.random()*100 + "%";
+    p.style.animationDuration = (Math.random()*10+8)+"s";
+    p.style.animationDelay = Math.random()*5+"s";
+    p.style.opacity = Math.random();
+    p.style.width = p.style.height = (Math.random()*5+2)+"px";
+
+    particles.appendChild(p);
+  }
+
+  // estado inicial
+  setPanelsLoggedIn(false);
+  els.levelBubbles.innerHTML = Array.from({length:5}, (_,i)=>`<div class="bubble">Nivel ${i+1}</div>`).join("");
+  els.historyList.innerHTML = `<div class="history-item"><strong>Empieza tu aventura</strong><span>Inicia sesión para desbloquear campos y progreso.</span></div>`;
+  els.btnAnterior.disabled = true;
+})();
+</script>
+</body>
+</html>
